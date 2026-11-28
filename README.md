@@ -81,3 +81,7 @@ Ce dépôt est distribué sous [licence MIT](LICENSE). Le code peut être utilis
 ## Déploiement statique
 
 Adapter le domaine API et le répertoire distant dans `.github/workflows/deploy.yml.exemple`, configurer les secrets GitHub `SSH_HOST`, `SSH_USER`, `SSH_PORT`, `SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`, puis renommer le fichier en `deploy.yml`. Le répertoire distant doit être dédié aux fichiers statiques (rsync supprime les fichiers obsolètes). Le workflow est déclenché par le Setup ou manuellement, jamais automatiquement au push.
+
+## Origine API commune (28/11/2026)
+
+Le helper `src/lib/api/client.ts` exporte `apiBaseUrl`, utilisé par le branding et les modules publics comme GDPR. `PUBLIC_API_URL` est prioritaire ; sans configuration explicite, les noms locaux conventionnels `front.*` et `www.*` pointent vers `backend.*`, en conservant protocole et port. Les domaines personnalisés nécessitent la configuration explicite. Le helper ne modifie ni les CORS ni la validation stricte des origines côté Back. Tests unitaires du fallback et de la configuration prioritaire.
