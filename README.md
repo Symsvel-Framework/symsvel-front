@@ -85,3 +85,7 @@ Adapter le domaine API et le répertoire distant dans `.github/workflows/deploy.
 ## Origine API commune (28/11/2026)
 
 Le helper `src/lib/api/client.ts` exporte `apiBaseUrl`, utilisé par le branding et les modules publics comme GDPR. `PUBLIC_API_URL` est prioritaire ; sans configuration explicite, les noms locaux conventionnels `front.*` et `www.*` pointent vers `backend.*`, en conservant protocole et port. Les domaines personnalisés nécessitent la configuration explicite. Le helper ne modifie ni les CORS ni la validation stricte des origines côté Back. Tests unitaires du fallback et de la configuration prioritaire.
+
+## Layout GDPR intégré (28/11/2026)
+
+L'hôte découvre facultativement `LayoutRuntime.svelte`, lui confie le contenu et maintient un seul gestionnaire de consentement. En l'absence de ce point d'entrée, l'ancien `Runtime.svelte` reste compatible ; sans GDPR, le layout natif est inchangé. Les préférences et la confidentialité sont accessibles en pied de page non fixe.
