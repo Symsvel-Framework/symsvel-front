@@ -7,10 +7,16 @@
 	let { children }: LayoutProps = $props();
 	const brandName = provideProjectBrand();
 	// Optional native GDPR entry, synchronized by Tooling, not a hard dependency.
-	const PrivacyLayout = import.meta.glob<Component<{ scope: 'app' | 'front'; language?: string; showFooter?: boolean; children: Snippet }>>(
-		'../lib/modules/gdpr/LayoutRuntime.svelte',
-		{ eager: true, import: 'default' }
-	)['../lib/modules/gdpr/LayoutRuntime.svelte'];
+	const PrivacyLayout = import.meta.glob<
+		Component<{
+			scope: 'app' | 'front';
+			language?: string;
+			showFooter?: boolean;
+			children: Snippet;
+		}>
+	>('../lib/modules/gdpr/LayoutRuntime.svelte', { eager: true, import: 'default' })[
+		'../lib/modules/gdpr/LayoutRuntime.svelte'
+	];
 	const PrivacyRuntime = import.meta.glob<Component<{ scope: 'app' | 'front'; language?: string }>>(
 		'../lib/modules/gdpr/Runtime.svelte',
 		{ eager: true, import: 'default' }
@@ -23,16 +29,22 @@
 </svelte:head>
 
 {#snippet content()}
-{@render children()}
+	{@render children()}
 {/snippet}
 
 {#if PrivacyLayout}
-	<PrivacyLayout scope="front" language={typeof navigator === 'undefined' ? 'fr' : navigator.language} >
+	<PrivacyLayout
+		scope="front"
+		language={typeof navigator === 'undefined' ? 'fr' : navigator.language}
+	>
 		{@render content()}
 	</PrivacyLayout>
 {:else}
 	{@render content()}
 	{#if PrivacyRuntime}
-		<PrivacyRuntime scope="front" language={typeof navigator === 'undefined' ? 'fr' : navigator.language} />
+		<PrivacyRuntime
+			scope="front"
+			language={typeof navigator === 'undefined' ? 'fr' : navigator.language}
+		/>
 	{/if}
 {/if}
