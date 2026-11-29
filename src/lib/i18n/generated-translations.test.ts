@@ -3,9 +3,13 @@ import { generatedTranslation, lookupGeneratedDictionary } from './generated-tra
 
 describe('generated translations', () => {
 	it('uses English for unknown or absent locales and keeps French regional locales', () => {
-		expect(generatedTranslation('es-ES', 'front.system.welcome.title')).toBe('Welcome to SvelteKit');
+		expect(generatedTranslation('es-ES', 'front.system.welcome.title')).toBe(
+			'Welcome to SvelteKit'
+		);
 		expect(generatedTranslation(null, 'front.system.welcome.title')).toBe('Welcome to SvelteKit');
-		expect(generatedTranslation('fr_CA', 'front.system.welcome.title')).toBe('Bienvenue sur SvelteKit');
+		expect(generatedTranslation('fr_CA', 'front.system.welcome.title')).toBe(
+			'Bienvenue sur SvelteKit'
+		);
 	});
 	it('resolves nested keys and rejects unsupported values', () => {
 		const dictionary = { auth: { signIn: 'Connexion', count: 5 } };

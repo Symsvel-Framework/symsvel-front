@@ -5,7 +5,10 @@ test('has expected h1', async ({ page }) => {
 	await expect(page.locator('h1')).toBeVisible();
 });
 
-for (const [locale, heading] of [['fr-FR', 'Bienvenue sur SvelteKit'], ['es-ES', 'Welcome to SvelteKit']]) {
+for (const [locale, heading] of [
+	['fr-FR', 'Bienvenue sur SvelteKit'],
+	['es-ES', 'Welcome to SvelteKit']
+]) {
 	test.describe(locale, () => {
 		test.use({ locale });
 		test('uses the selected locale or English fallback', async ({ page }) => {
