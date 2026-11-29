@@ -22,7 +22,7 @@ Le layout racine fournit un store par instance via `provideProjectBrand()`. Une 
 
 ## Point de montage confidentialité facultatif (28/11/2026)
 
-Le layout front monte au plus une fois l'entrée native `src/lib/modules/gdpr/Runtime.svelte` lorsqu'elle est synchronisée par Tooling. Le glob Vite exact fonctionne aussi sans GDPR installé ; aucune importation statique obligatoire, aucun SDK, appel de consentement ou logique métier dans le layout. Le scope front est fixé par l'hôte et la langue provient du navigateur, avec fallback FR. Le layout reste propriété de l'hôte : le module ne l'écrase pas. La CI hôte vérifie le build autonome ; la CI GDPR doit vérifier le build assemblé et le point de montage réel avant intégration. BO inchangé.
+Le layout front monte au plus une fois l'entrée native `src/lib/modules/gdpr/Runtime.svelte` lorsqu'elle est synchronisée par Tooling. Le glob Vite exact fonctionne aussi sans GDPR installé ; aucune importation statique obligatoire, aucun SDK, appel de consentement ou logique métier dans le layout. Le scope front est fixé par l'hôte et la langue provient du navigateur, avec fallback EN. Le layout reste propriété de l'hôte : le module ne l'écrase pas. La CI hôte vérifie le build autonome ; la CI GDPR doit vérifier le build assemblé et le point de montage réel avant intégration. BO inchangé.
 
 ## CI and dependency maintenance (2026-11-29)
 
@@ -33,3 +33,7 @@ The installed npm lockfile is audited with `npm audit --audit-level=low` before 
 ### Qualified npm security update
 
 The blocking npm audit exposed vulnerable SvelteKit, static adapter and lint-tool dependencies. The lockfile was regenerated with `npm audit fix --package-lock-only --ignore-scripts` (no `--force`), then validated on an isolated qualification branch with `npm ci`, a blocking audit, formatting, Chromium, QA and the static build check. Direct dependency constraints remain unchanged. The transitive minimatch upgrade from 10 to 11 follows the updated ESLint and TypeScript ESLint requirements. Only the qualified lockfile is integrated; the temporary qualification workflow is not included on dev.
+
+## English fallback
+
+The Front translation resolver uses the requested base ISO code (including regional locale normalization), then English. Generated customizations, legacy generated dictionaries and module-owned sources retain their precedence within each language. The static initial render defaults to English; browser hydration selects the actual browser locale. Missing keys remain missing, and no project dictionaries are rewritten. The optional privacy runtime receives English when no browser language exists. Vitest and Playwright cover English fallback and French regional locales.

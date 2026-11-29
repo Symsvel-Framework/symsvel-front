@@ -35,7 +35,7 @@
 {#if PrivacyLayout}
 	<PrivacyLayout
 		scope="front"
-		language={typeof navigator === 'undefined' ? 'fr' : navigator.language}
+		language={typeof navigator === 'undefined' ? 'en' : navigator.language}
 	>
 		{@render content()}
 	</PrivacyLayout>
@@ -44,7 +44,7 @@
 	{#if PrivacyRuntime}
 		<PrivacyRuntime
 			scope="front"
-			language={typeof navigator === 'undefined' ? 'fr' : navigator.language}
+			language={typeof navigator === 'undefined' ? 'en' : navigator.language}
 		/>
 	{/if}
 {/if}
