@@ -5,7 +5,11 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { apiBaseUrl } from '../lib/api/client';
-	import { maintenanceState, probeMaintenance } from '../lib/api/maintenance';
+	import {
+		maintenanceState,
+		probeMaintenance,
+		requiresMaintenanceScreen
+	} from '../lib/api/maintenance';
 	import { generatedTranslation } from '../lib/i18n/generated-translations';
 	import MaintenanceScreen from '#lib/maintenance/MaintenanceScreen.svelte';
 	import favicon from '#lib/assets/favicon.svg';
@@ -34,7 +38,7 @@
 	const maintenanceRoute = $derived(
 		(page.route.id ?? page.url.pathname).replace(/\/$/, '') === '/maintenance'
 	);
-	const blocked = $derived($maintenanceState === 'technical' || $maintenanceState === 'functional');
+	const blocked = $derived(requiresMaintenanceScreen($maintenanceState));
 	const waiting = $derived(
 		generatedTranslation(language, 'front.system.maintenance.waiting') ?? ''
 	);

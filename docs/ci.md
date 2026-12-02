@@ -65,3 +65,8 @@ EN: GHSA-37g9-w4hg-h9qr (CVE-2026-140009): Vitest Browser transitive development
 FR : les tests Front de maintenance couvrent les deux modes sans API métier, le sondage et la reprise, les dictionnaires locaux et les réponses tardives. Les tests navigateur sont simulés ; CT réel, intégration des modules optionnels et qualification des appels fetch directs restent requis.
 
 EN: Front maintenance tests cover both modes without business APIs, polling and recovery, local dictionaries and late responses. Browser tests are mocked; real CT, optional module integration and direct fetch qualification remain required.
+
+
+FR : un booléen de maintenance explicitement vrai sans mode reconnu donne l'état `active`, distinct d'une disponibilité inconnue. Les trois interfaces affichent alors la page autonome ; seule une maintenance explicitement fonctionnelle permet l'exception de gestion BO. Une réponse API ordinaire ne réduit pas un blocage confirmé ; une sonde fraîche est nécessaire. Tests unitaires de régression ajoutés ; CT conjoint encore requis.
+
+EN: an explicit true maintenance flag without a recognized mode yields `active`, distinct from unknown availability. All three interfaces show the standalone page; only explicit functional maintenance allows the BO management exception. An ordinary API response cannot reduce a confirmed restriction; a fresh probe is required. Regression unit tests added; joint CT remains required.
