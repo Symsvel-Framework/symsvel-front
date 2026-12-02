@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	let language = $state('en');
-	onMount(() => { language = navigator.language; });
+	onMount(() => {
+		language = navigator.language;
+	});
 	import { generatedTranslation } from '../i18n/generated-translations';
 	import { maintenanceBrandName } from './branding';
 	import favicon from '#lib/assets/favicon.svg';

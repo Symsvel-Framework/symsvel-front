@@ -31,9 +31,13 @@
 
 	let ready = $state(false);
 	let language = $state('en');
-	const maintenanceRoute = $derived((page.route.id ?? page.url.pathname).replace(/\/$/, '') === '/maintenance');
+	const maintenanceRoute = $derived(
+		(page.route.id ?? page.url.pathname).replace(/\/$/, '') === '/maintenance'
+	);
 	const blocked = $derived($maintenanceState === 'technical' || $maintenanceState === 'functional');
-	const waiting = $derived(generatedTranslation(language, 'front.system.maintenance.waiting') ?? '');
+	const waiting = $derived(
+		generatedTranslation(language, 'front.system.maintenance.waiting') ?? ''
+	);
 
 	onMount(() => {
 		language = navigator.language;
