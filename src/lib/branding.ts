@@ -1,5 +1,6 @@
 import { getContext, onMount, setContext } from 'svelte';
 import { readable, writable, type Readable } from 'svelte/store';
+import { publicApi } from './api/client';
 
 /** Branding is public metadata projected by Back, never the private Setup JSON. */
 export function normalizedProjectName(value: unknown): string {
@@ -15,20 +16,7 @@ export function normalizedProjectName(value: unknown): string {
 
 export async function publicProjectName(): Promise<string> {
 	try {
-		const configured = import.meta.env.PUBLIC_API_URL?.trim();
-		const { protocol, hostname, port } = window.location;
-		const backendHostname = hostname.startsWith('front.')
-			? 'backend.' + hostname.slice(6)
-			: hostname;
-		const base =
-			configured?.replace(/\/$/, '') ||
-			protocol + '//' + backendHostname + (port ? ':' + port : '');
-		const response = await fetch(base + '/apiopen/project', {
-			credentials: 'omit',
-			headers: { Accept: 'application/json' }
-		});
-		if (!response.ok) return 'SymSvel';
-		const result = await response.json();
+		const result = await publicApi<{ data: { name: unknown } }>('/apiopen/project');
 		return normalizedProjectName(result?.data?.name);
 	} catch {
 		return 'SymSvel';
