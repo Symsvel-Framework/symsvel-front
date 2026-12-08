@@ -111,3 +111,9 @@ EN: an explicit true maintenance flag without a recognized mode yields `active`,
 SymSvel est un projet en cours de développement. Pour contribuer, proposer une amélioration ou échanger avec le mainteneur : **[xavier@xavier-tezza.fr](mailto:xavier@xavier-tezza.fr)**.
 
 SymSvel vous est utile et vous souhaitez me remercier ? **Offrez-moi une bière ! 🍺** (lien PayPal à compléter avant l'ouverture publique).
+
+## Navigation native Front / Native Front navigation
+
+FR : Front utilise déjà les deux emplacements natifs shell.main et shell.footer, en lecture anonyme avec la langue éditoriale exacte. Aucun changement de layout nécessaire. La CI navigateur assemble la révision Menus correspondante, vérifie les deux emplacements exclusifs, le transport sans authentification et leur absence en maintenance. Les CT conjoints restent requis.
+
+EN: Front already mounts the two native slots shell.main and shell.footer through anonymous exact-editorial-locale reads. No layout rewrite is needed. Browser CI assembles the matching Menus revision, checks the two exclusive slots, anonymous transport and absence during maintenance. Joint crash tests remain required.
