@@ -5,6 +5,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { apiBaseUrl } from '../lib/api/client';
+	import { menuLocale } from '../lib/menu-locale';
 	import {
 		maintenanceState,
 		probeMaintenance,
@@ -28,6 +29,10 @@
 	>('../lib/modules/gdpr/LayoutRuntime.svelte', { eager: true, import: 'default' })[
 		'../lib/modules/gdpr/LayoutRuntime.svelte'
 	];
+	const MenuOutlet = import.meta.glob<Component<{ locale: string; placement: string }>>(
+		'../lib/modules/menus/MenuOutlet.svelte',
+		{ eager: true, import: 'default' }
+	)['../lib/modules/menus/MenuOutlet.svelte'];
 	const PrivacyRuntime = import.meta.glob<Component<{ scope: 'app' | 'front'; language?: string }>>(
 		'../lib/modules/gdpr/Runtime.svelte',
 		{ eager: true, import: 'default' }
@@ -35,6 +40,14 @@
 
 	let ready = $state(false);
 	let language = $state('en');
+	const editorialLocale = $derived(
+		menuLocale(
+			language,
+			page.route.id === '/pages/[locale]/[slug]'
+				? ((page.params as Record<string, string>).locale ?? '')
+				: undefined
+		)
+	);
 	const maintenanceRoute = $derived(
 		(page.route.id ?? page.url.pathname).replace(/\/$/, '') === '/maintenance'
 	);
@@ -85,7 +98,13 @@
 </svelte:head>
 
 {#snippet content()}
+	{#if MenuOutlet}
+		<MenuOutlet locale={editorialLocale} placement="shell.main" />
+	{/if}
 	{@render children()}
+	{#if MenuOutlet}
+		<MenuOutlet locale={editorialLocale} placement="shell.footer" />
+	{/if}
 {/snippet}
 
 {#if maintenanceRoute}

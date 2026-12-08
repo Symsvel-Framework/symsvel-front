@@ -1,0 +1,27 @@
+import { expect,test } from '@playwright/test';
+const node=(id:number,label:string,href:string)=>({id,parent:null,kind:'external',label,labelKey:null,href,block:[]});
+test('public shell mounts main/footer and uses exact editorial locale without credentials',async({page})=>{
+  await page.route('**/api/health',r=>r.fulfill({json:{maintenance:false,data:{status:'ok'}}}));
+  await page.route('**/apiopen/project',r=>r.fulfill({json:{data:{name:'Qualification'}}}));
+  let reads=0,auth=0;
+  await page.route('**/apiopen/auth/browser/refresh*',r=>{auth++;return r.fulfill({status:401,json:{error:{code:'unauthorized'}}});});
+  await page.route('**/apiopen/menus/front/**',r=>{
+    reads++;
+    expect(r.request().headers().authorization).toBeUndefined();
+    const url=new URL(r.request().url());
+    expect(url.pathname).toContain('/fr/');
+    const label=url.pathname.endsWith('shell.main')?'Public main':'Public footer';
+    return r.fulfill({json:{data:[node(1,label,'https://example.test/')] }});
+  });
+  await page.route('**/apiopen/contents/front/fr/pages/help*',r=>r.fulfill({json:{data:{
+    id:'a'.repeat(32),kind:'page',locale:'fr',slug:'help',revision:1,title:'Editorial qualification',body:'<p>Published</p>',seo_title:'',seo_description:'',attachments:[]
+  }}}));
+  await page.goto('/pages/fr/help');
+  await expect(page.getByRole('heading',{name:'Editorial qualification'})).toBeVisible();
+  await expect(page.locator('[data-menu-placement="shell.main"]')).toContainText('Public main');
+  await expect(page.locator('[data-menu-placement="shell.footer"]')).toContainText('Public footer');
+  expect(reads).toBeGreaterThanOrEqual(2);
+  expect(auth).toBe(0);
+  await page.goto('/maintenance');
+  await expect(page.locator('[data-menu-placement]')).toHaveCount(0);
+});
