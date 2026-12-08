@@ -75,3 +75,9 @@ EN: an explicit true maintenance flag without a recognized mode yields `active`,
 FR : `minimatch` est verrouillé en 11.0.10 (GHSA-3924-r96c-gp9w) via `npm update minimatch --package-lock-only --ignore-scripts --no-audit --no-fund`. La CI conserve `npm ci` et `npm audit --audit-level=low`, suivis des contrôles habituels. Aucun changement de contrainte de dépendance directe.
 
 EN: `minimatch` is locked to 11.0.10 (GHSA-3924-r96c-gp9w) using the targeted npm lock update above. CI retains `npm ci`, `npm audit --audit-level=low` and the existing checks. No direct dependency constraint change.
+
+## Menus natifs / Native menus
+
+FR : le layout charge facultativement MenuOutlet par glob exact pour shell.main et shell.footer, après les contrôles de maintenance. Les commandes GDPR restent indépendantes du menu. Les menus suivent la langue ISO exacte de la page rédactionnelle, sinon la langue UI normalisée ; aucune langue rédactionnelle de remplacement. Sans module ou menu disponible, l'interface native reste utilisable. La CI séparée assemble le véritable module Menus épinglé (et Contents en App/Front) et exécute des tests navigateur, sans distribuer de fixtures ni de dépendance npm supplémentaire.
+
+EN: layout optionally loads MenuOutlet through an exact glob for shell.main and shell.footer after maintenance checks. GDPR controls remain independent of menu configuration. Menus use exact editorial URL language or normalized UI language, never alternate editorial content. Native interface remains available without the module or a usable menu. Separate CI assembles the pinned actual Menus module (and Contents for App/Front) and runs browser tests without shipping fixtures or adding npm dependencies.
