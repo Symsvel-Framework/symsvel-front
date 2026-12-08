@@ -43,7 +43,7 @@
 	const editorialLocale = $derived(
 		menuLocale(
 			language,
-			page.route.id === '/pages/[locale]/[slug]'
+			String(page.route.id) === '/pages/[locale]/[slug]'
 				? ((page.params as Record<string, string>).locale ?? '')
 				: undefined
 		)

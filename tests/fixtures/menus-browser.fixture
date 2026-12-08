@@ -22,6 +22,7 @@ test('public shell mounts main/footer and uses exact editorial locale without cr
   await expect(page.locator('[data-menu-placement="shell.footer"]')).toContainText('Public footer');
   expect(reads).toBeGreaterThanOrEqual(2);
   expect(auth).toBe(0);
+  await page.route('**/api/health',r=>r.fulfill({status:503,json:{maintenance:true,maintenance_mode:'technical'},headers:{'X-SymSvel-Maintenance':'true','X-SymSvel-Maintenance-Mode':'technical'}}));
   await page.goto('/maintenance');
   await expect(page.locator('[data-menu-placement]')).toHaveCount(0);
 });
