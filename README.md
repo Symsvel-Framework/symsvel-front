@@ -112,7 +112,6 @@ SymSvel est un projet en cours de développement. Pour contribuer, proposer une 
 
 SymSvel vous est utile et vous souhaitez me remercier ? **Offrez-moi une bière ! 🍺** (lien PayPal à compléter avant l'ouverture publique).
 
-
 ## Navigation native Front / Native Front navigation
 
 FR : Front utilise déjà les deux emplacements natifs shell.main et shell.footer, en lecture anonyme avec la langue éditoriale exacte. Aucun changement de layout nécessaire. La CI navigateur assemble la révision Menus correspondante, vérifie les deux emplacements exclusifs, le transport sans authentification et leur absence en maintenance. Les CT conjoints restent requis.
