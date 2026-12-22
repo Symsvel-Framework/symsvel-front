@@ -94,6 +94,10 @@ FR : l’audit bloquant de la CI App après intégration de la PR de maintenance
 
 EN: the blocking App CI audit after maintenance PR #17 was merged detected GHSA-rfgr-cjwv-66j6 (ReDoS in node-semver range parsing). App, BO and Front locked the transitive development dependency `semver` at 7.8.5. The dev fix uses `npm update semver --package-lock-only --ignore-scripts --no-audit --no-fund` and changes only the `semver` entry (7.8.6, URL and integrity). Direct constraints and `package.json` remain unchanged. `npm ci --ignore-scripts --no-audit --no-fund` and `npm audit --audit-level=low` succeeded locally with zero reported vulnerabilities; full existing CI and project crash tests are still required before stable promotion. No audit bypass.
 
+FR : la maintenance Dependabot #17 est requalifiée sur le dev corrigé, avec conservation du verrou `semver` 7.8.6. Aucun retour à 7.8.5 n’est accepté ; l’audit et les jobs CI doivent être relancés sur le nouveau candidat.
+
+EN: Dependabot maintenance #17 is requalified against patched dev, retaining the `semver` 7.8.6 lock entry. No regression to 7.8.5 is accepted; rerun the audit and CI jobs on the new candidate.
+
 FR : rétroportage stable limité à l’entrée `semver` du verrou npm ; aucune autre dépendance ni fonctionnalité dev n’est promue. L’audit et la CI du candidat stable, puis le CT projet, restent requis.
 
 EN: stable backport limited to the npm lock’s `semver` entry; no other dependency or dev feature is promoted. The stable candidate’s audit and CI, then project crash testing, are still required.
