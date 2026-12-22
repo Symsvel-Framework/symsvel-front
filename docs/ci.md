@@ -97,3 +97,7 @@ EN: the blocking App CI audit after maintenance PR #17 was merged detected GHSA-
 FR : la maintenance Dependabot #17 est requalifiée sur le dev corrigé, avec conservation du verrou `semver` 7.8.6. Aucun retour à 7.8.5 n’est accepté ; l’audit et les jobs CI doivent être relancés sur le nouveau candidat.
 
 EN: Dependabot maintenance #17 is requalified against patched dev, retaining the `semver` 7.8.6 lock entry. No regression to 7.8.5 is accepted; rerun the audit and CI jobs on the new candidate.
+
+FR : rétroportage stable limité à l’entrée `semver` du verrou npm ; aucune autre dépendance ni fonctionnalité dev n’est promue. L’audit et la CI du candidat stable, puis le CT projet, restent requis.
+
+EN: stable backport limited to the npm lock’s `semver` entry; no other dependency or dev feature is promoted. The stable candidate’s audit and CI, then project crash testing, are still required.
